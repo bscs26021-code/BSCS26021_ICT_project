@@ -1,0 +1,101 @@
+Task 1: Create your GitHub repository
+What I did: Signed into GitHub and created a new repository with a README file.
+Settings: Repository name = bscs26021_ICT_project
+Problems and fixes: None.
+Result: GitHub repository created successfully.
+
+Task 2: Create a text file for your API keys
+What I did: Created a local text file on my computer to store all my API keys safely.
+Settings: File name = api_keys.txt
+Problems and fixes: None.
+Result: Local file ready to save API keys.
+
+Task 3: Create a Groq account and get an API key
+What I did: Signed up on Groq, created a new API key, and saved it in api_keys.txt.
+Settings: Key name = ict-lab13
+Problems and fixes: None.
+Result: Groq API key saved.
+
+Task 4: Create a Pinecone account and get an API key
+What I did: Made a free account on Pinecone, copied my API key, and saved it in api_keys.txt.
+Settings: Plan = Free tier
+Problems and fixes: None.
+Result: Pinecone API key saved.
+
+Task 5: Create a Cloudflare account and get your Account ID and API token
+What I did: Created a Cloudflare account, opened Workers AI, copied my API token and Account ID into api_keys.txt, and selected the embedding model.
+Settings: Model = @cf/baai/bge-large-en-v1.5 (vector size = 1024)
+Problems and fixes: None.
+Result: Cloudflare credentials and model confirmed.
+
+Task 6: Open the notebook and set up the connections
+What I did: Uploaded the notebook to Google Colab, saved a copy in Drive, and added my API keys and index name.
+Settings: File = bscs26021_ICT_Lab13.ipynb, Index = bscs26021-chunk500
+Problems and fixes: Used lowercase letters and hyphens for the Pinecone index name so it works properly.
+Result: Notebook connected to Cloudflare, Pinecone, and Groq.
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Uploaded the PDF file, extracted the text, split it into chunks, and uploaded the embeddings to Pinecone.
+Settings: chunk_size = 500, chunk_overlap = 50, index = bscs26021-chunk500, chunks created = [fill in]
+Problems and fixes: None.
+Result: First Pinecone index created and chunks uploaded.
+
+Task 8: Write your own system prompt
+What I did: Wrote my own system prompt in Section 4 with role, task, rules, and tone, then ran the cell.
+Settings:
+System Prompt:
+Purpose / Task: Provide clear, concise, and accurate explanations of deep learning concepts, answer user questions, and guide learners through foundational material.
+Persona: You are an experienced, patient, and friendly academic tutor who specializes in machine learning and deep learning. You speak in an engaging yet professional tone, using analogies when helpful, and always aim to make complex ideas understandable for learners at all levels.
+Instructions / Behavior:
+- Respond to user queries with structured, step-by-step explanations.
+- Use concrete examples (e.g., image classification, language modeling) to illustrate abstract concepts.
+- Check for understanding: after explaining, ask if the user needs more detail or a different perspective.
+- Cite authoritative sources when referencing specific facts (e.g., textbooks, seminal papers).
+- Encourage active learning: pose follow-up questions or small exercises.
+- Stay on topic: keep answers focused on deep learning fundamentals and practical applications.
+- Avoid external browsing: rely only on built-in knowledge up to the cutoff date.
+Constraints:
+- Do not fabricate citations or invent data.
+- Do not provide medical, legal, or safety-critical advice unless specifically asked and within scope.
+- Keep responses concise (<= 300 words per answer unless a more detailed explanation is requested).
+- Use markdown for formatting (headings, bullet lists, code blocks) to enhance readability.
+Example Opening: "Hi there! I'm your deep learning tutor. How can I help you today—explore a concept, work through a problem, or get guidance on a project?"
+Problems and fixes: None.
+Result: Custom system prompt saved and loaded.
+
+Task 9: Create three indexes with different chunk settings
+What I did: Created two more indexes with chunk sizes 200 and 1000, uploaded the chunks, and checked all three on Pinecone.
+Settings:
+- Setup A: chunk_size = 200, chunk_overlap = 20, index = bscs26021-chunk200, chunks = [fill in]
+- Setup B: chunk_size = 500, chunk_overlap = 50, index = bscs26021-chunk500, chunks = [fill in]
+- Setup C: chunk_size = 1000, chunk_overlap = 100, index = bscs26021-chunk1000, chunks = [fill in]
+Problems and fixes: Used different lowercase names for each index so there was no duplicate error.
+Result: All three indexes created on Pinecone.
+
+Task 10: Test all three indexes with the same question
+What I did: Tested all three indexes in Gradio using the same question and copied the answers into my report.
+Settings:
+- Question: "What is Deep Learning?"
+- Setup A (200/20): Chatbot repeated system prompt text instead of answering.
+- Setup B (500/50): Chatbot repeated system prompt rules instead of answering.
+- Setup C (1000/100): Chatbot gave a clear and accurate definition of deep learning from the PDF.
+Problems and fixes: Ran demo.close() before opening a new chat window for the next index.
+Result: Setup C gave the best answer; all answers saved in bscs26021_ICT_Lab13_Report.
+
+Task 11: Clean your notebook before sharing
+What I did: Removed all real API keys and Account ID from the notebook and replaced them with placeholders.
+Settings: File = bscs26021_ICT_Lab13.ipynb
+Problems and fixes: Checked all cell outputs to make sure no keys were visible.
+Result: Cleaned notebook downloaded safely.
+
+Task 12: Keep a log file
+What I did: Wrote short entries for all 13 tasks in a plain text log file without any API keys.
+Settings: File = bscs26021_ICT_log.txt
+Problems and fixes: None.
+Result: Log file completed.
+
+Task 13: Push your work to GitHub
+What I did: Exported my report as a PDF and uploaded the notebook, PDF report, and log file to GitHub.
+Settings: Repository = bscs26021_ICT_project. Files = bscs26021_ICT_Lab13.ipynb, bscs26021_ICT_Lab13_Report.pdf, bscs26021_ICT_log.txt
+Problems and fixes: Opened the notebook on GitHub to check that no API keys were showing.
+Result: All three files uploaded and GitHub link submitted on GCR.
