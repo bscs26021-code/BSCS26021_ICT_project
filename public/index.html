@@ -82,4 +82,95 @@
       <header class="topbar">
         <div class="topbar-left">
           <button id="open-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Open sidebar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="chat-heading">
+            <h1 id="active-chat-title" class="chat-title">New Conversation</h1>
+            <p class="chat-subtitle">Grounded Q&amp;A powered by semantic retrieval</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="pipeline-pill" class="pipeline-pill" aria-live="polite">
+            <span class="pipeline-pulse" aria-hidden="true"></span>
+            <span id="pipeline-status-text">Ready</span>
+          </div>
+          <button id="topbar-new-chat" class="icon-btn" type="button" title="Start new conversation" aria-label="Start new conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="chat-viewport" class="chat-viewport" aria-label="Chat messages">
+        <div id="welcome-screen" class="welcome-screen">
+          <div class="welcome-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h2 class="welcome-title">Ask your knowledge base anything</h2>
+          <p class="welcome-copy">
+            Ask a question below. Your query is embedded, matched against indexed knowledge chunks, and synthesized into a focused answer.
+          </p>
+
+          <div class="prompt-grid" role="list">
+            <button class="prompt-card" type="button" data-prompt="Summarize the main ideas and key takeaways.">
+              <span class="prompt-tag">Overview</span>
+              <span class="prompt-text">Summarize the main ideas and key takeaways</span>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Explain the core concepts step by step in simple terms.">
+              <span class="prompt-tag">Deep Dive</span>
+              <span class="prompt-text">Explain the core concepts step by step</span>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="What are the most important definitions or formulas mentioned?">
+              <span class="prompt-tag">Reference</span>
+              <span class="prompt-text">List important definitions and key terms</span>
+            </button>
+            <button class="prompt-card" type="button" data-prompt="Give me a practical example illustrating the main topic.">
+              <span class="prompt-tag">Example</span>
+              <span class="prompt-text">Walk through a practical example</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-dock">
+        <form id="chat-form" class="composer-box" novalidate>
+          <textarea
+            id="message-input"
+            class="composer-input"
+            rows="1"
+            placeholder="Type your question here..."
+            aria-label="Ask a question"
+            maxlength="4000"
+          ></textarea>
+          <div class="composer-actions">
+            <span id="char-counter" class="char-counter" aria-hidden="true"></span>
+            <button id="send-btn" class="send-btn" type="submit" aria-label="Send message" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+        <div class="composer-hint">
+          <span>Press <kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
+```[cite: 11]
